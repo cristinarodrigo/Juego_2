@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escape Misterioso V2</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app" class="app-container">
+    
+    <!-- HOME VIEW -->
+    <div id="view-home" class="view active">
+      <div class="glass-panel text-center">
+        <h1 id="home-title" class="title">Bienvenido al Escape Misterioso</h1>
+        <div class="image-wrapper">
+          <img id="home-image" src="https://via.placeholder.com/600x400/2c3e50/ecf0f1?text=Aventura+Escape+Misterioso" alt="Home Adventure" class="feature-image">
+        </div>
+        <p id="home-text" class="description">Observa cada habitación, encuentra pistas y resuelve los acertijos para escapar.</p>
+        <button id="btn-start" class="btn-primary btn-large glow-effect">Iniciar Juego</button>
+      </div>
+      <a href="#" id="link-admin" class="admin-link">Administración</a>
+    </div>
+
+    <!-- ROOM VIEW -->
+    <div id="view-room" class="view hidden">
+      <div class="room-header">
+        <div class="room-title">
+          <span id="room-name">Habitación</span>
+        </div>
+        <div class="room-progress" id="room-progress">Habitación 1 de 4</div>
+      </div>
+
+      <div class="room-container">
+        <!-- Main Image -->
+        <img id="room-image" class="room-bg" src="" alt="Room Background">
+        
+        <!-- Hotspots layer -->
+        <div id="hotspots-layer" class="hotspots-layer">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+
+      <!-- Action Panel -->
+      <div class="action-panel">
+        <div id="room-message-box" class="message-box hidden">
+          <p id="room-message-text"></p>
+          <button id="btn-close-message" class="btn-small btn-secondary">Entendido</button>
+        </div>
+        <div class="puzzle-btn-container">
+          <button id="btn-open-puzzle" class="btn-primary animate-pulse">🧩 Resolver Acertijo de la Habitación</button>
+        </div>
+      </div>
+
+      <!-- Inventory Bar -->
+      <div class="inventory-bar">
+        <h3>Tu Inventario</h3>
+        <div id="inventory-slots" class="inventory-slots">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- PUZZLE VIEW (Modal overlay within game) -->
+    <div id="view-puzzle" class="view hidden absolute-overlay">
+      <div class="glass-panel puzzle-panel">
+        <h2 class="title">Acertijo Final</h2>
+        <p id="puzzle-question" class="puzzle-question">Pregunta...</p>
+        <div id="puzzle-options" class="options-grid">
+           <!-- Injected by JS -->
+        </div>
+        <div id="puzzle-hint-box" class="hint-box hidden">
+          <strong>Pista:</strong> <span id="puzzle-hint-text"></span>
+        </div>
+        <button id="btn-cancel-puzzle" class="btn-secondary mt-2">Volver a la habitación</button>
+      </div>
+    </div>
+
+    <!-- SUCCESS (Room Cleared) VIEW -->
+    <div id="view-success" class="view hidden">
+      <div class="glass-panel flex-center">
+        <h1 class="title success-text">¡Correcto!</h1>
+        <div class="confetti-container" id="success-confetti"></div>
+        <img src="assets/success.png" alt="Success" class="feature-image pop-in">
+        <p class="description">Has descubierto el secreto de la habitación.</p>
+        <button id="btn-next-room" class="btn-primary btn-large">Continuar</button>
+      </div>
+    </div>
+
+    <!-- FINAL CELEBRATION VIEW -->
+    <div id="view-final" class="view hidden">
+      <div class="glass-panel flex-center final-celebration">
+        <h1 class="title success-text rainbow-text">¡Felicidades!</h1>
+        <div class="confetti-container" id="final-confetti"></div>
+        <img src="assets/success.png" alt="Fiesta Final" class="feature-image pop-in rotate-anim">
+        <p class="description">Has escapado resolviendo todos los misterios. ¡Eres increíble!</p>
+        <div class="btn-group-row">
+          <button id="btn-restart" class="btn-primary">Reiniciar juego</button>
+          <button id="btn-home" class="btn-secondary">Volver al inicio</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADMIN LOGIN VIEW -->
+    <div id="view-admin-login" class="view hidden">
+      <div class="glass-panel admin-panel">
+        <h2 class="title">Acceso CMS</h2>
+        <form id="admin-login-form">
+          <div class="form-group">
+            <label>Usuario</label>
+            <input type="email" id="admin-user" required>
+          </div>
+          <div class="form-group">
+            <label>Contraseña</label>
+            <input type="password" id="admin-pass" required>
+          </div>
+          <p id="login-error" class="error-text hidden">Credenciales incorrectas.</p>
+          <button type="submit" class="btn-primary">Entrar</button>
+          <button type="button" id="btn-cancel-admin" class="btn-text">Volver</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ADMIN DASHBOARD VIEW -->
+    <div id="view-admin-dashboard" class="view hidden admin-scroll">
+      <div class="glass-panel admin-dashboard">
+        <div class="admin-header">
+          <h2 class="title" style="margin-bottom:0; font-size:1.8rem">CMS del Juego</h2>
+          <button id="btn-logout" class="btn-secondary btn-small">Salir</button>
+        </div>
+        <p class="info-text">Aquí puedes modificar todo el contenido del juego V2, incluyendo hot-spots, inventario y acertijos. Para las imágenes puedes usar URLs (ej: https://via.placeholder.com/...).</p>
+        
+        <form id="dashboard-form">
+          <div id="admin-fields-container"></div>
+          
+          <div class="form-actions sticky-bottom">
+            <button type="submit" class="btn-primary btn-large">Guardar Configuración</button>
+            <span id="save-msg" class="success-msg hidden">¡Cambios guardados!</span>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </div>
+  
+  <script src="app.js"></script>
+</body>
+</html>
